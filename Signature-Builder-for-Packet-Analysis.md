@@ -19,9 +19,9 @@ For Parser Revision: v5
         6. [Example For EOP](#Example-For-EOP)
         7. [Example For Repeatable](#Example-For-Repeatable)
     2. [Real Code](#real-code)
-        1. [Case1](#case1)
-        2. [Case2](#case2)
-        3. [Case3](#case3)
+        1. [Case1](#case-1)
+        2. [Case2](#case-2)
+        3. [Case3](#case-3)
 
 ## Keywords
 **Packet Parser**: a webpage that allows you to do packet analysis on, and it provides packet parsing for all known packets. Also, it has a fancy UI to assist in your analysis. :smile:
@@ -109,7 +109,7 @@ All Description and Options are seperated with ":" (colon).
     Used when the enclosed signature can be repeatly parsed until it no longer match the enclosed signature.  
 
     `You need to ensure both open and close tag are come in pair.`  
-    (See [Example For Repeatable](#Example-For-Repeatable), [Real Case - Case 3](#Case-34))
+    (See [Example For Repeatable](#Example-For-Repeatable), [Real Case - Case 3](#Case-3))
 
 9. `+ Jump`  
     Used when some subcates have only a small difference, and/or the signature are duplicated.  
@@ -239,7 +239,7 @@ EOP                    // <-- put this in packet body
 ```
 
 ### Real Case
-### Case1
+### Case-1
 **Complete Example for _Spawn NPC Packet_ (With Comment)**
 ```csharp
 /// <parser>
@@ -299,7 +299,7 @@ EOP                    // <-- put this in packet body
 ```
 
 
-### Case2
+### Case-2
 **Complete Example for _TaskLog_**
 ```csharp
 /// <parser>
@@ -347,9 +347,9 @@ EOP                    // <-- put this in packet body
 ```
 
 
-### Case3
+### Case-3
+**Complete Example for _Hero Effects_**  
 #### Part 1 (Main Function)
-**Complete Example for _Hero Effects_**
 ```csharp
 /// <parser>
 /// Packet[Hero Effects]

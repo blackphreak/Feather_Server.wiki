@@ -42,7 +42,6 @@ All the packet data that represent numbers are in little-endian format. You have
 | 73$4$gbk | **N/A** | This place is for FormatString param, and the param is a string |
 | 00 | **N/A** | This place is for padding (can be repeated) |
 | **_A-F0-9_** | **VARIABLE LENGTH** | The packet must exactly match this signature place |
-| ^**_A-F0-9_** | **VARIABLE LENGTH** | The packet must exactly match this signature place, ^ means it is used for distinguish various subcate |
 
 ## Packet Documentation
 If you are looking for usage example, please go to the [Example](#Example) section.
@@ -191,14 +190,11 @@ T[ulong]
 **_SubCate with static body_**  
 @See: [Real Case - Case 2](#Case-2)
 ```
-SubCate[<subcateNameHere>]
-^<static hex>
+SubCate[<subcateNameHere>]:<subCateHeaderHere>   // <-- this means the subcate must begins with the hex provided
 
-SubCate[Begins]
-^00
+SubCate[Begins]:00                               // 
 
-SubCate[Formated]
-^DEADBEEF
+SubCate[Formated]:DEADBEEF
 ```
 
 **_SubCate with dynamic body_**  
@@ -240,7 +236,8 @@ EOP                    // <-- put this in packet body
 
 ### Real Case
 ### Case-1
-**Complete Example for _Spawn NPC Packet_ (With Comment)**
+**Complete Example for _Spawn NPC Packet_ (With Comment)**  
+Full Packet Hex (6th subcate): `__ 69 80 21690000 b000 9a00 01 80 01 ee130000 00 00 0000 0000 00 66420f00 64 32bf0400 00`  
 ```csharp
 /// <parser>
 /// Packet[Spawn NPC]                       // Packet Header
@@ -261,35 +258,35 @@ EOP                    // <-- put this in packet body
 /// SubCate[Direct GBK Named]               // 1st subcate
 /// Name:$gbk                               // variable length gbk string
 /// 
-/// SubCate[Named with ID - 1 Name]:        // 2nd subcate
+/// SubCate[Named with ID - 1 Name]         // 2nd subcate
 /// pad-1                                   // 1 padding byte (00)
 /// Name:$4:R[NPC]                          // variable length gbk string
 /// 
-/// SubCate[Named with ID - 2 Names]:       // 3rd subcate
+/// SubCate[Named with ID - 2 Names]        // 3rd subcate
 /// pad-1                                   // 1 padding byte (00)
 /// FormatStringID:$4:Fn[parseFS]           // format string with function "parseFS"
 /// NameID:64$4:R[NPC,name,name2]           // query the NPCdb and display 2 columns: name and name2
 /// 
-/// SubCate[Named with ID, GBK]:            // 4th subcate
+/// SubCate[Named with ID, GBK]             // 4th subcate
 /// pad-1                                   // 1 padding byte (00)
 /// FormatStringID:$4:Fn[parseFS]           // format string with function "parseFS"
 /// NameID:64$4:R[NPC]                      // query the NPCdb and display the default column
 /// Owner Name:73$4$gbk                     // param for format string in GBK
 /// 
-/// SubCate[Named with ID, LV]:             // 5th subcate
+/// SubCate[Named with ID, LV]              // 5th subcate
 /// pad-1                                   // 1 padding byte (00)
 /// FormatStringID:91b00a00:Fn[parseFS]     // packet must match this value if it is this subcate, and parse with "parseFS"
 /// FormatStringID:$4:Fn[parseFS]           // format string with function "parseFS"
 /// NameID:64$4:R[NPC]                      // query the NPCdb and display the default column
 /// Level:64$4                              // param for format string in number
 /// 
-/// SubCate[Named with ID, FSID]:           // 6th subcate
+/// SubCate[Named with ID, FSID]            // 6th subcate
 /// pad-1                                   // 1 padding byte (00)
 /// FormatStringID:6c420f00:Fn[parseFS]     // packet must match this value if it is this subcate, and parse with "parseFS"
 /// NameID:64$4:R[NPC]                      // query the NPCdb and display the default column
 /// Sub-Name:64$4:R[FS]                     // query the FormatStringDB and display the default column
 /// 
-/// SubCate[Named with GBK, GBK]:           // 7th subcate
+/// SubCate[Named with GBK, GBK]            // 7th subcate
 /// pad-1                                   // 1 padding byte (00)
 /// FormatStringID:$4:Fn[parseFS]           // format string with function "parseFS"
 /// Pet Name:73$4$gbk                       // param for format string in GBK
@@ -300,31 +297,26 @@ EOP                    // <-- put this in packet body
 
 
 ### Case-2
-**Complete Example for _TaskLog_**
+**Complete Example for _TaskLog_**  
 ```csharp
 /// <parser>
-/// Packet[TaskLog]
+/// Packet[TaskLog]:A91A
 /// + SubCate
 /// pack
 /// 
-/// SubCate[Begins]
-/// ^00
+/// SubCate[Begins]:00
 /// EOP                     // this subcate only contains "00" and no other data.
 /// 
-/// SubCate[Display]
-/// ^09
+/// SubCate[Display]:09
 /// EOP                     // this subcate only contains "09" and no other data.
 /// 
-/// SubCate[Normal Task Avaliable]
-/// ^01
+/// SubCate[Normal Task Avaliable]:01
 /// + Jump[A]               // after jump complete, then back to "+ SubCate"'s next line ("pack")
 /// 
-/// SubCate[Normal Task Avaliable]
-/// ^02
+/// SubCate[Normal Task Avaliable]:02
 /// + Jump[A]               // after jump complete, then back to "+ SubCate"'s next line ("pack")
 /// 
-/// SubCate[Normal Task Avaliable]
-/// ^04
+/// SubCate[Normal Task Avaliable]:04
 /// + Jump[A]               // after jump complete, then back to "+ SubCate"'s next line ("pack")
 /// 
 /// Jump[A]
@@ -352,7 +344,7 @@ EOP                    // <-- put this in packet body
 #### Part 1 (Main Function)
 ```csharp
 /// <parser>
-/// Packet[Hero Effects]
+/// Packet[Hero Effects]:6F
 /// HeroID:$4
 /// + Fragment[HeroEffects@Feather_Server/Entity/PlayerRelated/Model/Effect.cs]
 /// pack

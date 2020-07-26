@@ -320,8 +320,8 @@ Full Packet Hex (6th subcate): `__ 6980 21690000 b000 9a00 01 80 01 ee130000 00 
 /// + Jump[A]               // after jump complete, then back to "+ SubCate"'s next line ("pack")
 /// 
 /// Jump[A]
-/// Param1:$2
-/// Param2:$2
+/// Data1:$2
+/// Data2:$2
 /// Lv. Req.:$1
 /// Task Attempted:$1
 /// Max Attempt Allowed:$1

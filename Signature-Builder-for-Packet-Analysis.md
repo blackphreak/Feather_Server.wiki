@@ -44,12 +44,13 @@ All the packet data that represent numbers are in little-endian format. You have
 | **_A-F0-9_** | **VARIABLE LENGTH** | The packet must exactly match this signature place |
 
 ## Packet Documentation
-If you are looking for usage example, please go to the [Example](#Example) section.
+If you are looking for a usage example, please go to the [Example](#Example) section.
 
 ### Syntax & Available Options
-The documentation should be started with `<parser>` tag and ended with `</parser>` tag, everythings enclosed will be consided as format within the same packet.  
+The documentation should be started with `<parser>` tag and ended with `</parser>` tag, everything enclosed will be considered as a format within the same packet.  
 In order to be compatible with the c# source code, `/// ` must be placed before the actual content.  
-All Description and Options are seperated with ":" (colon).  
+All Description and Options are separated with ":" (colon).  
+For all unknown data, use `Data#` as its name. (# is the positional number, the 1st data is 1)
 ***
 
 1. `R` (Data Reference)  
@@ -85,9 +86,9 @@ All Description and Options are seperated with ":" (colon).
     (See [Example For Type](#Example-For-Type))
 
 5. `+ SubCate`  
-    Used when the packet seems to be have sub-category (subcate).  
+    Used when the packet seems to have a sub-category (subcate).  
     Then you have to create subcate signature for each subcate.  
-    One packet can only contains One `+ SubCate`.  
+    One packet can only contain One `+ SubCate`.  
 
     `You must provide the subcate name / description.`  
     (See [Example For SubCate](#Example-For-SubCate), [Real Case - Case 1](#Case-1), [Real Case - Case 2](#Case-2))

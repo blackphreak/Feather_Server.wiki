@@ -237,10 +237,10 @@ EOP                    // <-- put this in packet body
 ### Real Case
 ### Case-1
 **Complete Example for _Spawn NPC Packet_ (With Comment)**  
-Full Packet Hex (6th subcate): `__ 69 80 21690000 b000 9a00 01 80 01 ee130000 00 00 0000 0000 00 66420f00 64 32bf0400 00`  
+Full Packet Hex (6th subcate): `__ 6980 21690000 b000 9a00 01 80 01 ee130000 00 00 0000 0000 00 66420f00 64 32bf0400 00`  
 ```csharp
 /// <parser>
-/// Packet[Spawn NPC]                       // Packet Header
+/// Packet[Spawn NPC]:6980                  // Packet Header
 /// EntityID:$4                             // 1st data in packet (size: 4-byte)
 /// LocX:$2                                 // size: 2-byte
 /// LocY:$2                                 // size: 2-byte
